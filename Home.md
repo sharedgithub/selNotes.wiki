@@ -1,7 +1,9 @@
 Selenium is a suite of tools for automated web testing.  It is composed of:
 
 Selenium IDE (Integrated Development Environment). It is a tool for recording and playing back. It is a Firefox plugin.
- WebDriver and RC. It provides the APIs for a variety of languages like Java, .NET, PHP, etc. They work with most of the browsers.
+
+WebDriver and RC. It provides the APIs for a variety of languages like Java, .NET, PHP, etc. They work with most of the browsers.
+
 Grid: you can distribute tests on multiple machines so that test can be run parallel which helps cutting down the time required for running test suites in the browser.
 
 => Types of webdriver api
@@ -33,9 +35,6 @@ B) Expected Conditons
       driver.manage().timeouts().pageLoadTimeout(500, SECONDS); // time to wait before throwing any error for pageload
 
 
-
-
-
 getOptions() is used to get the selected option from the drop-down list.
 
 
@@ -58,6 +57,13 @@ The “Same Origin Policy” is introduced for security reason, and it ensures t
 
 To avoid “Same Origin Policy” proxy injection method is used, in proxy injection mode the Selenium Server acts as a client configured HTTP proxy , which sits between the browser and application under test and then masks the AUT under a fictional URL
 
+
+The desired capability is a series of key/value pairs that stores the browser properties like browser name, browser version, the path of the browser driver in the system, etc. to determine the behavior of the browser at run time.
+
+For Selenium,
+
+It can be used to configure the driver instance of Selenium WebDriver.
+When you want to run the test cases on a different browser with different operating systems and versions.
 
 // WebDriver driver=new FirefoxDriver();
 		// driver.manage().timeouts().implicitlyWait(30,TimeUnit.SECONDS);
