@@ -1,3 +1,43 @@
+Selenium is a suite of tools for automated web testing.  It is composed of:
+
+Selenium IDE (Integrated Development Environment). It is a tool for recording and playing back. It is a Firefox plugin.
+ WebDriver and RC. It provides the APIs for a variety of languages like Java, .NET, PHP, etc. They work with most of the browsers.
+Grid: you can distribute tests on multiple machines so that test can be run parallel which helps cutting down the time required for running test suites in the browser.
+
+=> Types of webdriver api
+
+AndroidDriver,
+ChromeDriver,
+EventFiringWebDriver,
+FirefoxDriver,
+HtmlUnitDriver,
+InternetExplorerDriver,
+iPhoneDriver,
+iPhoneSimulatorDriver,
+RemoteWebDriver
+
+There are two types of wait in selenium
+1) Implicit wait
+2) Explicit wait
+
+Implicit wait: driver.manage().timeouts().implicitlyWait(TimeUnit.SECONDS);
+
+Explicit Wait
+
+A) Thread.sleep();
+B) Expected Conditons
+     
+     WebDriverWait ww=new WebDriverWait(driver,16);
+     WebElement e=wait.until(ExpectedConditions.presenceOfElementLocated(driver.findElement(By.id("")));
+                or ExpectedConditions.elementToBeClickable
+      driver.manage().timeouts().pageLoadTimeout(500, SECONDS); // time to wait before throwing any error for pageload
+
+
+
+
+
+
+
 The problem of same origin policy disallows to access the DOM of a document from an origin that is different from the origin we are trying to access the document.
 
 difference between assert and verify
