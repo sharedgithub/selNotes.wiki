@@ -38,6 +38,7 @@ B) Expected Conditons
 
 getOptions() is used to get the selected option from the drop-down list.
 
+
 The problem of same origin policy disallows to access the DOM of a document from an origin that is different from the origin we are trying to access the document.
 
 assert and verify if the given condition is true or false but assert will halt the execution as well
@@ -172,3 +173,13 @@ To avoid “Same Origin Policy” proxy injection method is used, in proxy injec
 		//
 		// driver.close();
 		// driver.quit();
+
+
+driver.findElement(By.xpath(“xpath of textbox ”)).getSize().getWidth();
+driver.findElement(By.xpath(“xpath of textbox ”)).getSize().getHeight();
+
+WebDriver driver = new FireFoxDriver();
+if (driver instanceof JavascriptExecutor) {
+((JavascriptExecutor)driver).executeScript("{JavaScript Code}");
+}
+
