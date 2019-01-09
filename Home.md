@@ -65,6 +65,45 @@ For Selenium,
 It can be used to configure the driver instance of Selenium WebDriver.
 When you want to run the test cases on a different browser with different operating systems and versions.
 
+driver.close – To close the browser window on which the focus is set.
+driver.quit – To call the driver.dispose method that closes all the browser windows and ends the WebDriver session gracefully.
+
+
+Yes. Although Selenium IDE is a Firefox add on, however,the  tests created in it can also be run in other browsers by using Selenium RC (Selenium Remote Control) and specifying the name of the test suite in command line.
+
+For example:
+
+with command line
+
+c:\Program Files\Mozilla Firefox\firefox.exe” -chrome “chrome://selenium-ide/content/selenium/TestRunner.html?baseURL=http://localhost&test=file:///c:\tests\testsuite.html&auto=false”
+
+With Java program
+
+C:\Program Files (x86)\Java\jre6\bin\java.exe” -jar c:\seltest\selenium-server-standalone-2.18.0.jar -htmlSuite “*firefox” “http://127.0.0.1” “c:\seltest\mytestsuite.html” “c:\seltest\logs\results-firefox.html” -port 5555
+
+
+TimeoutException: This exception is thrown when a command performing an operation does not complete in the stipulated time
+NoSuchElementException: This exception is thrown when an element with given attributes is not found on the web page
+ElementNotVisibleException: This exception is thrown when the element is present in DOM (Document Object Model), but not visible on the web page
+StaleElementException: This exception is thrown when the element is either deleted or no longer attached to the DOM
+
+
+Page Object Model is a design pattern for creating an Object Repository for web UI elements. Each web page in the application is required to have it’s own corresponding page class. The page class is thus responsible for finding the WebElements in that page and then perform operations on those WebElements.
+
+The advantages of using POM are:
+
+Allows us to separate operations and flows in the UI from Verification – improves code readability
+Since the Object Repository is independent of Test Cases, multiple tests can use the same Object Repository
+Reusability of code
+
+
+Selenium wbdriver= new WebDriverBackedSelenium(WebDriver object name, "URL path of website")
+
+The main use of WebDriverBackedSelenium is when we want to write code using both WebDriver and Selenium RC , we must use above created object to use selenium commands.
+
+http://username:password@url  => this line to login anysite if it is showing username and password
+
+org.openqa.selenium
 // WebDriver driver=new FirefoxDriver();
 		// driver.manage().timeouts().implicitlyWait(30,TimeUnit.SECONDS);
 		// driver.get("www.google.com");
@@ -180,6 +219,19 @@ When you want to run the test cases on a different browser with different operat
 		// driver.close();
 		// driver.quit();
 
+WebElement el = driver.findElement(By.id(“Radio button id”));
+
+//to perform check operation
+
+el.click()
+
+//verfiy to radio button is check it return true if selected else false
+
+el.isSelected()
+
+List <WebElement> framesList = driver.findElements(By.xpath("//iframe"));
+
+ int numOfFrames = frameList.size();
 
 driver.findElement(By.xpath(“xpath of textbox ”)).getSize().getWidth();
 driver.findElement(By.xpath(“xpath of textbox ”)).getSize().getHeight();
@@ -189,3 +241,21 @@ if (driver instanceof JavascriptExecutor) {
 ((JavascriptExecutor)driver).executeScript("{JavaScript Code}");
 }
 
+ JavascriptExecutor jsx = (JavascriptExecutor)driver;
+ 
+ jsx.executeScript("window.scrollBy(0,4500)", ""); //scroll down
+ 
+ Thread.sleep(3000);
+ 
+ jsx.executeScript("window.scrollBy(450,0)", ""); //scroll up
+
+
+String color = driver.findElement(By.xpath("//a[text()='Shop']")).getCssValue("color");
+
+ String backcolor = driver.findElement(By.xpath("//a[text()='Shop']")).getCssValue("background-color");
+
+ System.out.println(color);
+
+ System.out.println(backcolor);
+
+if both color and backcolor different then element is highlighted
