@@ -32,7 +32,18 @@ B) Expected Conditons
      WebDriverWait ww=new WebDriverWait(driver,16);
      WebElement e=wait.until(ExpectedConditions.presenceOfElementLocated(driver.findElement(By.id("")));
                 or ExpectedConditions.elementToBeClickable
+or  elementToBeSelected
+
+WebDriverWait wait=new WebDriverWait(driver, 20);
+Element = wait.until(ExpectedConditions.visibilityOfElementLocated(By.xpath( “<xpath”)));
+
+WebDriverWait wait=new WebDriverWait(driver, 20);
+Element = wait.until(ExpectedConditions.alertIsPresent());
+
+
+
       driver.manage().timeouts().pageLoadTimeout(500, SECONDS); // time to wait before throwing any error for pageload
+
 
 
 getOptions() is used to get the selected option from the drop-down list.
@@ -44,6 +55,7 @@ assert and verify if the given condition is true or false but assert will halt t
 
 XPath is used to locate a web element based on its XML path. XML stands for Extensible Markup Language and is used to store, organize and transport arbitrary data.
 
+JavaScriptExecutor is an interface which provides a mechanism to execute Javascript through the Selenium WebDriver. It provides “executescript” and “executeAsyncScript” methods, to run JavaScript in the context of the currently selected frame or window
 
 
 The framework is a constructive blend of various guidelines, coding standards, concepts, processes, practices, project hierarchies, modularity, reporting mechanism, test data injections etc. to pillar automation testing.
@@ -103,6 +115,11 @@ The main use of WebDriverBackedSelenium is when we want to write code using both
 
 http://username:password@url  => this line to login anysite if it is showing username and password
 
+
+getWindowHandles()- is used to get the address of all the open browser and its return type is Iterator<String>.
+
+getWindowHandle()- is used to get the address of the current browser where the conrol is and return type is String.
+
 org.openqa.selenium
 // WebDriver driver=new FirefoxDriver();
 		// driver.manage().timeouts().implicitlyWait(30,TimeUnit.SECONDS);
@@ -132,6 +149,8 @@ org.openqa.selenium
 		WebDriverWait wait = new WebDriverWait(driver, 10);
 		wait.until(ExpectedConditions.elementToBeClickable(By.name("locator")));
 
+
+
 //		File scrnsht = ((TakesScreenshot) driver)
 //				.getScreenshotAs(OutputType.FILE);
 //		FileUtils.copyFile(scrnsht, new File("e:\\google_page.png"));
@@ -144,8 +163,23 @@ org.openqa.selenium
 		// monthElement=driver.findElement(By.name("birthday_month"));
 		// Select dropdown=new Select(monthElement);
 		// dropdown.selectByVisibleText("Jun");
+      dropdown.selectByValue("");   this will select by actual value in dom...but selectByVisibleText will select by actual value in the drop down
+
+      dropdown.selectByIndex();
+
+deselectAll();deselectByVisibleText();deselectByIndex();deSelectByValue()
+
 		// System.out.println(monthElement.getText());
 		// List<String> options=dropdown.getOptions();
+//To get all the options present in the dropdown
+List<WebElement> allOptions = se.getOptions();
+for (WebElement webElement : allOptions)
+{
+System.out.println(webElement.getText());
+}
+se.getAllSelectedOptions();
+se.getFirstSelectedOption();
+se.isMultiple() ///returns true if select tag allows multiple selections
 
 		// performing mouseover and dragdrop operations
 		// WebElement loginButton=driver.findElement(By.id("loginbutton"));
@@ -160,6 +194,24 @@ org.openqa.selenium
 		// Keyboard Keyboard=((HasInputDevices)driver).getKeyboard();
 		// Keyboard.pressKey(Keys.F5);
 		// Keyboard.sendKeys(Keys.chord(Keys.CONTROL,Keys.SHIFT,"o"));
+
+                String press = Keys.chord(Keys.SHIFT,Keys.ENTER);
+ 
+                 webelement.sendKeys(press);
+
+Actions builder = new Actions(driver);
+Action seriesOfActions = builder
+ .moveToElement(txtUerName)
+ .click()
+ .keyDown(txtUserName, Keys.SHIFT)
+ .sendKeys(txtUserName, “hello”)
+ .keyUp(txtUserName, Keys.SHIFT)
+ .doubleClick(txtUserName);
+ .contextClick();
+ .build();
+seriesOfActions.perform();
+
+
 
 		// javascript alert
 
@@ -259,3 +311,43 @@ String color = driver.findElement(By.xpath("//a[text()='Shop']")).getCssValue("c
  System.out.println(backcolor);
 
 if both color and backcolor different then element is highlighted
+
+
+List&lt;webElement&gt; chkBox = driver.findElements(By.xpath(“//htmltag[@attbute='checkbox']”));
+ 
+for(int i=0; i&lt;=chkBox.size(); i++){
+ 
+chkBox.get(i).click();
+ 
+}
+
+
+((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView();", element);
+
+driver.switchTo().window(currentWindowHandle);
+				driver.close();
+
+to upload file 
+WebElement element= driver.findElement(By.name("datafile"));
+element.sendKeys("C:\Users\Easy\Desktop\testfile.txt");
+
+
+
+System.out.println(driver.manage().window().getSize());
+		Dimension d = new Dimension(420,600);
+		//Resize the current window to the given dimension
+		driver.manage().window().setSize(d);
+
+
+
+for multiple checkbox
+
+		List<WebElement> allOptions = element.findElements(By.tagName("input"));
+		for (WebElement option : allOptions) {
+			   System.out.println("Option value "+option.getText());
+			        if (valueToSelect.equals(option.getText())) {
+			            option.click();
+			            break;
+			        }
+			    }
+	}
