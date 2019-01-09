@@ -6,6 +6,19 @@ WebDriver and RC. It provides the APIs for a variety of languages like Java, .NE
 
 Grid: you can distribute tests on multiple machines so that test can be run parallel which helps cutting down the time required for running test suites in the browser.
 
+SSL is used to keep sensitive information which is sent across the Internet encrypted so that only the intended recipient understand it. This is important because, the information that we send on the internet is passed from one system to other system to the destination server.
+
+If it is not encrypted with an SSL certificate, any computer in between you and the destination server can see your private information such as credit card numbers, usernames, passwords and other sensitive information.
+
+When ever you try to visit a website whose web address starts with https, your communication with this site is encrypted to ensure your privacy. Before starting the encrypted communication the website, you will be presented with a "certificate" to identify itself.
+
+The certificate helps to determine whether the site you are visiting is actually the site that it claims to be. If there is any problem with the certificate, you will see an alert saying 'This Connection Is Untrusted'.
+
+for untrusted connection error error
+                FirefoxProfile profile = new FirefoxProfile();
+		profile.setAcceptUntrustedCertificates(true); 
+		profile.setAssumeUntrustedCertificateIssuer(false);
+
 => Types of webdriver api
 
 AndroidDriver,
@@ -115,6 +128,7 @@ The main use of WebDriverBackedSelenium is when we want to write code using both
 
 http://username:password@url  => this line to login anysite if it is showing username and password
 
+[Errors](https://www.seleniumeasy.com/sites/default/files/pictures/selenium/Httpstatuscodes.png)
 
 getWindowHandles()- is used to get the address of all the open browser and its return type is Iterator<String>.
 
@@ -154,6 +168,8 @@ org.openqa.selenium
 //		File scrnsht = ((TakesScreenshot) driver)
 //				.getScreenshotAs(OutputType.FILE);
 //		FileUtils.copyFile(scrnsht, new File("e:\\google_page.png"));
+
+you can also use FileHandler.copyFile(scrnsht, new File("e:\\google_page.png"));
 
 		// String abc;
 		// abc=driver.findElement("")
@@ -351,3 +367,6 @@ for multiple checkbox
 			        }
 			    }
 	}
+
+
+https://www.seleniumeasy.com/selenium-tutorials/webdriver-select-methods-to-work-with-dropdowns
