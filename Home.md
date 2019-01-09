@@ -2,9 +2,32 @@ Selenium is a suite of tools for automated web testing.  It is composed of:
 
 Selenium IDE (Integrated Development Environment). It is a tool for recording and playing back. It is a Firefox plugin.
 
-WebDriver and RC. It provides the APIs for a variety of languages like Java, .NET, PHP, etc. They work with most of the browsers.
+WebDriver It provides the APIs for a variety of languages like Java, .NET, PHP, etc. They work with most of the browsers.
+
+Selenium RC:A Selenium server which exposes APIs for scripting tests in different languages and also runs them in browsers.
 
 Grid: you can distribute tests on multiple machines so that test can be run parallel which helps cutting down the time required for running test suites in the browser.
+
+
+PROS
+
+Open source: Since it is an OSS, so we don’t have to bear any licensing cost for using it.
+Cross-browser: It works on all standard browsers such as Chrome, FF, IE, and Safari. We can run same the test script in all browsers.
+Multi-language: We can choose a familiar programming language from Java, Python, C#, Ruby to use with Selenium.
+Cross-platform: It provides test compatibility across Window, Linux, and Mac OSX. We can run same the test script on all platforms.
+Concurrency: With Selenium Grid, we can execute thousands of test in parallel.
+
+CONS:
+
+Doesn’t support automation of Windows applications
+Can’t perform mobile automation on its own
+Lacks a good built-in reporting
+Not 100% perfect for handling dynamic web elements
+Poses challenges while processing popups or frames
+Not that efficient in coping with the page load
+Can’t automate a captcha
+
+
 
 SSL is used to keep sensitive information which is sent across the Internet encrypted so that only the intended recipient understand it. This is important because, the information that we send on the internet is passed from one system to other system to the destination server.
 
@@ -75,8 +98,14 @@ The framework is a constructive blend of various guidelines, coding standards, c
 
 Types of framework...keyword hybrid behaviour data driven
 
-Implicit wait and explicit wait
+Here is an illustration for you to explain the challenges faced with Selenium.
 
+Wrong implementation: I used the page object model but had it implemented incorrectly. My classes were focussing on the web elements rather than they should have resembled the user actions.
+Duplicate code: The project had many category pages. Each category had a different search function instead of handling them at a central place.
+Less Abstraction: The framework missed on abstracting several steps into one. For example – Searching for an item took three actions such as clicking the box, typing the word, and clicking the search.
+Ineffective use of wait: I used implicit wait with a fixed timeout. But some pages were timing out due to higher load time. I’d to adopt the Fluent wait (with a variable timeout) to overcome this problem.
+Improper error handling: It was getting hard to debug the cause of a failed test. At some places, the {try-catch} blocks were missing and hence cases were skipping w/o giving a proper message. Therefore, I’d to refactor the code by adding asserts and exception handling.
+Inconsistent XPath: The 90% of the objects were using XPath. And they were inconsistent as the developers kept them changed while fixing new defects. The unfortunate practice was prevailing at both ends, the Dev/QA. I’d to call a discussion with them. And finally, we came to an agreement that either to have a fixed XPath or an ID for the web elements.
 
 The “Same Origin Policy” is introduced for security reason, and it ensures that content of your site will never be accessible by a script from another site.  As per the policy, any code loaded within the browser can only operate within that website’s domain.
 
@@ -370,3 +399,47 @@ for multiple checkbox
 
 
 https://www.seleniumeasy.com/selenium-tutorials/webdriver-select-methods-to-work-with-dropdowns
+
+Page Object is a class in POM corresponding to a web page. It captures the functionality as functions and objects as members.
+
+public class LogInPage
+{
+    private WebElement user;
+    private WebElement pass;
+
+    public LogInPage() {
+    }
+
+    public void findObjects() {
+        user = browser.findElement(By.id("userName"));
+        pass = browser.findElement(By.id("password"));
+    }
+
+    public void processLogIn() {
+        user.sendKeys("john");
+        pass.sendKeys("password");
+    }
+}
+
+Page Factory is a method to set up the web elements within the page object.
+
+public class LogInPage
+{
+    @FindBy(id="userName")
+    private WebElement user;
+
+    @FindBy(id="password")
+    private WebElement pass;
+
+    public LogInPage() {
+        PageFactory.initElements(browser, this); // Setup the members as browser.findElement()
+    }
+
+    public void processLogIn() {
+        user.sendKeys("john");
+        pass.sendKeys("password");
+    }
+}
+
+continue
+https://www.techbeamers.com/latest-selenium-interview-questions-and-answers/
