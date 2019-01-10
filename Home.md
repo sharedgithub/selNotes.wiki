@@ -443,3 +443,61 @@ public class LogInPage
 
 continue
 https://www.techbeamers.com/latest-selenium-interview-questions-and-answers/
+
+Following are the web drivers supported in Selenium 3.0.
+
+| WebDriver Name | WebDriver API | Supported Browser |
+
+Gecko Driver (a.k.a. Marinetto) | FirefoxDriver() | Firefox
+Microsoft WebDriver (a.k.a. Edge) | InternetExplorerDriver() | IE
+Google Chrome Driver | ChromeDriver() | Chrome
+HTML Unit Driver | WebClient() | {Chrome, FF, IE}
+OperaChromium Driver | ChromeDriver() | Opera
+Safari Driver | SafariDriver() | Safari
+Android Driver, AndroidDriver() | Android browser
+ios Driver | IOSDriver() | ios browser
+EventFiringWebDriver | EventFiringWebDriver() | ALL
+
+taking screenshots on error
+
+
+EventFiringWebDriver eventDriver = new EventFiringWebDriver(driver).register(new AbstractWebDriverEventListener() {
+
+  @Override
+  public void onException(Throwable throwable, WebDriver browser) {
+
+    // Take the screenshot using the Webdriver.
+    File screen = ((TakesScreenshot)driver).getScreenshotAs(OutputType.FILE);
+
+    // Now you can copy the screenshot somewhere on your system.
+    FileUtils.copyFile(screen, new File("c:\\Selenium Testing Questions\\screen.png"));
+  }
+});
+
+
+java –jar <selenium-server-standalone-x.xx.x.jar> –role node –hub http://<node IP>:4444/grid/register
+
+
+java -jar selenium-server-standalone-3.141.59.jar -role node -nodeConfig "c:/software/config/selenium_node.json"
+
+{
+  "capabilities": [
+  {
+    "browserName": "chrome",
+    "maxInstances": 10,
+    "seleniumProtocol": "WebDriver"
+  }
+],
+  "configuration":
+  {
+    "proxy": "org.openqa.grid.selenium.proxy.DefaultRemoteProxy",
+    "maxSession": 10,
+    "port": 5555,
+    "host": "3.232.124.25",
+    "register": true,
+    "registerCycle": 5000,
+    "hubPort": 4444,
+    "hubHost": "3.57.32.5"
+  }
+}
+
