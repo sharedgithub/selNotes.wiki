@@ -1,35 +1,45 @@
 Selenium is a suite of tools for automated web testing.  It is composed of:
 
-Selenium IDE (Integrated Development Environment). It is a tool for recording and playing back. It is a Firefox plugin.
+*Selenium IDE (Integrated Development Environment). It is a tool for recording and playing back. It is a Firefox plugin.
 
-WebDriver It provides the APIs for a variety of languages like Java, .NET, PHP, etc. They work with most of the browsers.
+*WebDriver It provides the APIs for a variety of languages like Java, .NET, PHP, etc. They work with most of the browsers.
 
-Selenium RC:A Selenium server which exposes APIs for scripting tests in different languages and also runs them in browsers.
+*Selenium RC:A Selenium server which exposes APIs for scripting tests in different languages and also runs them in browsers.
 
-Grid: you can distribute tests on multiple machines so that test can be run parallel which helps cutting down the time required for running test suites in the browser.
-
-
-PROS
-
-Open source: Since it is an OSS, so we don’t have to bear any licensing cost for using it.
-Cross-browser: It works on all standard browsers such as Chrome, FF, IE, and Safari. We can run same the test script in all browsers.
-Multi-language: We can choose a familiar programming language from Java, Python, C#, Ruby to use with Selenium.
-Cross-platform: It provides test compatibility across Window, Linux, and Mac OSX. We can run same the test script on all platforms.
-Concurrency: With Selenium Grid, we can execute thousands of test in parallel.
-
-CONS:
-
-Doesn’t support automation of Windows applications
-Can’t perform mobile automation on its own
-Lacks a good built-in reporting
-Not 100% perfect for handling dynamic web elements
-Poses challenges while processing popups or frames
-Not that efficient in coping with the page load
-Can’t automate a captcha
+*Grid: you can distribute tests on multiple machines so that test can be run parallel which helps cutting down the time required for running test suites in the browser.
 
 
+### PROS
 
-SSL is used to keep sensitive information which is sent across the Internet encrypted so that only the intended recipient understand it. This is important because, the information that we send on the internet is passed from one system to other system to the destination server.
+*Open source: Since it is an OSS, so we don’t have to bear any licensing cost for using it.
+
+*Cross-browser: It works on all standard browsers such as Chrome, FF, IE, and Safari. We can run same the test script in all browsers.
+
+*Multi-language: We can choose a familiar programming language from Java, Python, C#, Ruby to use with Selenium.
+
+*Cross-platform: It provides test compatibility across Window, Linux, and Mac OSX. We can run same the test script on all platforms.
+
+*Concurrency: With Selenium Grid, we can execute thousands of test in parallel.
+
+### CONS:
+
+*Doesn’t support automation of Windows applications
+
+*Can’t perform mobile automation on its own
+
+*Lacks a good built-in reporting
+
+*Not 100% perfect for handling dynamic web elements
+
+*Poses challenges while processing popups or frames
+
+*Not that efficient in coping with the page load
+
+*Can’t automate a captcha
+
+__________________________________________________________________
+
+SSL(secure socket layer) is used to keep sensitive information which is sent across the Internet encrypted so that only the intended recipient understand it. This is important because, the information that we send on the internet is passed from one system to other system to the destination server.
 
 If it is not encrypted with an SSL certificate, any computer in between you and the destination server can see your private information such as credit card numbers, usernames, passwords and other sensitive information.
 
@@ -37,10 +47,16 @@ When ever you try to visit a website whose web address starts with https, your c
 
 The certificate helps to determine whether the site you are visiting is actually the site that it claims to be. If there is any problem with the certificate, you will see an alert saying 'This Connection Is Untrusted'.
 
-for untrusted connection error error
+
+for untrusted connection error:
+
+
                 FirefoxProfile profile = new FirefoxProfile();
+
 		profile.setAcceptUntrustedCertificates(true); 
+
 		profile.setAssumeUntrustedCertificateIssuer(false);
+
 
 => Types of webdriver api
 
@@ -58,31 +74,22 @@ There are two types of wait in selenium
 1) Implicit wait
 2) Explicit wait
 
-Implicit wait: driver.manage().timeouts().implicitlyWait(TimeUnit.SECONDS);
+Implicit wait: 
+
+driver.manage().timeouts().implicitlyWait(TimeUnit.SECONDS);
 
 Explicit Wait
 
 A) Thread.sleep();
 B) Expected Conditons
      
-     WebDriverWait ww=new WebDriverWait(driver,16);
-     WebElement e=wait.until(ExpectedConditions.presenceOfElementLocated(driver.findElement(By.id("")));
-                or ExpectedConditions.elementToBeClickable
-or  elementToBeSelected
+WebDriverWait ww=new WebDriverWait(driver,16);
+WebElement e=wait.until(ExpectedConditions.presenceOfElementLocated(driver.findElement(By.id("")));
+or elementToBeClickable or  elementToBeSelected visibilityOfElementLocated
 
-WebDriverWait wait=new WebDriverWait(driver, 20);
-Element = wait.until(ExpectedConditions.visibilityOfElementLocated(By.xpath( “<xpath”)));
-
-WebDriverWait wait=new WebDriverWait(driver, 20);
 Element = wait.until(ExpectedConditions.alertIsPresent());
 
-
-
-      driver.manage().timeouts().pageLoadTimeout(500, SECONDS); // time to wait before throwing any error for pageload
-
-
-
-getOptions() is used to get the selected option from the drop-down list.
+driver.manage().timeouts().pageLoadTimeout(500, SECONDS); // time to wait before throwing any error for pageload
 
 
 The problem of same origin policy disallows to access the DOM of a document from an origin that is different from the origin we are trying to access the document.
