@@ -58,17 +58,18 @@ for untrusted connection error:
 		profile.setAssumeUntrustedCertificateIssuer(false);
 
 
-=> Types of webdriver api
+### Types of webdriver api
 
-AndroidDriver,
-ChromeDriver,
-EventFiringWebDriver,
-FirefoxDriver,
-HtmlUnitDriver,
-InternetExplorerDriver,
-iPhoneDriver,
-iPhoneSimulatorDriver,
-RemoteWebDriver
+* AndroidDriver,
+* ChromeDriver,
+* EventFiringWebDriver,
+* FirefoxDriver,
+* HtmlUnitDriver,
+* InternetExplorerDriver,
+* iPhoneDriver,
+* iPhoneSimulatorDriver,
+* RemoteWebDriver
+
 
 There are two types of wait in selenium
 1) Implicit wait
@@ -92,8 +93,6 @@ Element = wait.until(ExpectedConditions.alertIsPresent());
 driver.manage().timeouts().pageLoadTimeout(500, SECONDS); // time to wait before throwing any error for pageload
 
 
-The problem of same origin policy disallows to access the DOM of a document from an origin that is different from the origin we are trying to access the document.
-
 assert and verify if the given condition is true or false but assert will halt the execution as well
 
 XPath is used to locate a web element based on its XML path. XML stands for Extensible Markup Language and is used to store, organize and transport arbitrary data.
@@ -107,17 +106,20 @@ Types of framework...keyword hybrid behaviour data driven
 
 Here is an illustration for you to explain the challenges faced with Selenium.
 
-Wrong implementation: I used the page object model but had it implemented incorrectly. My classes were focussing on the web elements rather than they should have resembled the user actions.
-Duplicate code: The project had many category pages. Each category had a different search function instead of handling them at a central place.
-Less Abstraction: The framework missed on abstracting several steps into one. For example – Searching for an item took three actions such as clicking the box, typing the word, and clicking the search.
-Ineffective use of wait: I used implicit wait with a fixed timeout. But some pages were timing out due to higher load time. I’d to adopt the Fluent wait (with a variable timeout) to overcome this problem.
-Improper error handling: It was getting hard to debug the cause of a failed test. At some places, the {try-catch} blocks were missing and hence cases were skipping w/o giving a proper message. Therefore, I’d to refactor the code by adding asserts and exception handling.
-Inconsistent XPath: The 90% of the objects were using XPath. And they were inconsistent as the developers kept them changed while fixing new defects. The unfortunate practice was prevailing at both ends, the Dev/QA. I’d to call a discussion with them. And finally, we came to an agreement that either to have a fixed XPath or an ID for the web elements.
+* Wrong implementation: I used the page object model but had it implemented incorrectly. My classes were focussing on the web elements rather than they should have resembled the user actions.
+* Duplicate code: The project had many category pages. Each category had a different search function instead of handling them at a central place.
+* Less Abstraction: The framework missed on abstracting several steps into one. For example – Searching for an item took three actions such as clicking the box, typing the word, and clicking the search.
+* Ineffective use of wait: I used implicit wait with a fixed timeout. But some pages were timing out due to higher load time. I’d to adopt the Fluent wait (with a variable timeout) to overcome this problem.
+* Improper error handling: It was getting hard to debug the cause of a failed test. At some places, the {try-catch} blocks were missing and hence cases were skipping w/o giving a proper message. Therefore, I’d to refactor the code by adding asserts and exception handling.
+* Inconsistent XPath: The 90% of the objects were using XPath. And they were inconsistent as the developers kept them changed while fixing new defects. The unfortunate practice was prevailing at both ends, the Dev/QA. I’d to call a discussion with them. And finally, we came to an agreement that either to have a fixed XPath or an ID for the web elements.
+
+### Same origin policy
 
 The “Same Origin Policy” is introduced for security reason, and it ensures that content of your site will never be accessible by a script from another site.  As per the policy, any code loaded within the browser can only operate within that website’s domain.
 
 To avoid “Same Origin Policy” proxy injection method is used, in proxy injection mode the Selenium Server acts as a client configured HTTP proxy , which sits between the browser and application under test and then masks the AUT under a fictional URL
 
+### capabilities
 
 The desired capability is a series of key/value pairs that stores the browser properties like browser name, browser version, the path of the browser driver in the system, etc. to determine the behavior of the browser at run time.
 
@@ -143,10 +145,10 @@ With Java program
 C:\Program Files (x86)\Java\jre6\bin\java.exe” -jar c:\seltest\selenium-server-standalone-2.18.0.jar -htmlSuite “*firefox” “http://127.0.0.1” “c:\seltest\mytestsuite.html” “c:\seltest\logs\results-firefox.html” -port 5555
 
 
-TimeoutException: This exception is thrown when a command performing an operation does not complete in the stipulated time
-NoSuchElementException: This exception is thrown when an element with given attributes is not found on the web page
-ElementNotVisibleException: This exception is thrown when the element is present in DOM (Document Object Model), but not visible on the web page
-StaleElementException: This exception is thrown when the element is either deleted or no longer attached to the DOM
+* TimeoutException: This exception is thrown when a command performing an operation does not complete in the stipulated time
+* NoSuchElementException: This exception is thrown when an element with given attributes is not found on the web page
+* ElementNotVisibleException: This exception is thrown when the element is present in DOM (Document Object Model), but not visible on the web page
+* StaleElementException: This exception is thrown when the element is either deleted or no longer attached to the DOM
 
 
 Page Object Model is a design pattern for creating an Object Repository for web UI elements. Each web page in the application is required to have it’s own corresponding page class. The page class is thus responsible for finding the WebElements in that page and then perform operations on those WebElements.
